@@ -3,6 +3,6 @@ module lostfound {
     requires javafx.fxml;
     requires java.sql;
 
-    opens lostfound to javafx.fxml;
-    exports lostfound;
+    opens lostfound.ui to javafx.fxml;
+    exports lostfound.ui;
 }

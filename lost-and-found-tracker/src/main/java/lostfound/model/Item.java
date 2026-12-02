@@ -1,166 +1,162 @@
 package lostfound.model;
 
+import java.time.LocalDateTime;
+import java.util.Objects;
+
 import lostfound.enums.ItemCategory;
 import lostfound.enums.ItemStatus;
-import java.time.LocalDateTime;
+import lostfound.exceptions.InvalidItemDataException;
+import lostfound.exceptions.InvalidStatusChangeException;
 
+/**
+ * Common data for LostReport and FoundItem.
+ *
+ * Everything except the status is fixed when the item is created, so an item that
+ * passed validation can never become invalid, and a match cannot be silently
+ * invalidated by editing a colour or a model afterwards.
+ *
+ * Category-specific data (null when it does not apply):
+ *  - ID_CARD:       idNumber and/or holderName (at least one is required)
+ *  - MOBILE_DEVICE: model (required)
+ *
+ * The status changes only through updateStatus(). Only Tracker should call it, so
+ * the item status and the claim status always move together.
+ */
 public abstract class Item {
-    private final int ITEM_ID; // For simplicity, we will use an integer as the item ID. In a real-world application, we'd want to use a more complex identifier.
-    private ItemCategory category;
-    private String color;
-    private String description;
-    private LocalDateTime occuredAt;
+    private final int itemId;
+    private final ItemCategory category;
+    private final String color;
+    private final String description;
+    private final String location;
+    private final LocalDateTime occurredAt;   // when it was lost / when it was found
     private ItemStatus status;
-    private String holderName; // Can be null. Only for ID_CARD
-    private String idNumber; // Can be null. Only for ID_CARD
-    private String model; // Can be null. Only for ID_CARD
+    private final String holderName;          // ID_CARD only
+    private final String idNumber;            // ID_CARD only
+    private final String model;               // MOBILE_DEVICE only
 
-    protected Item(int ITEM_ID, ItemCategory category, String color, String description, LocalDateTime occuredAt, ItemStatus status) {
-        this.ITEM_ID = ITEM_ID;
+    protected Item(int itemId, ItemCategory category, String color, String description,
+                   String location, LocalDateTime occurredAt, ItemStatus status,
+                   String holderName, String idNumber, String model)
+            throws InvalidItemDataException {
+
+        if (category == null) {
+            throw new InvalidItemDataException("Category cannot be null");
+        }
+        if (location == null || location.isBlank()) {
+            throw new InvalidItemDataException("Location cannot be blank");
+        }
+        if (occurredAt == null) {
+            throw new InvalidItemDataException("Date and time cannot be null");
+        }
+        if (occurredAt.isAfter(LocalDateTime.now())) {
+            throw new InvalidItemDataException("Date and time cannot be in the future: " + occurredAt);
+        }
+        if (status == null) {
+            throw new InvalidItemDataException("Status cannot be null");
+        }
+        // A report is never FOUND and a found item is never REPORTED.
+        if ((status == ItemStatus.REPORTED || status == ItemStatus.FOUND) && status != openStatus()) {
+            throw new InvalidItemDataException("Status " + status + " is not valid for a " + getClass().getSimpleName());
+        }
+
+        String holder = blankToNull(holderName);
+        String idNum  = blankToNull(idNumber);
+        String mod    = blankToNull(model);
+
+        if (category == ItemCategory.ID_CARD) {
+            if (idNum == null && holder == null) {
+                throw new InvalidItemDataException("An ID card needs an ID number or a holder name");
+            }
+            if (mod != null) {
+                throw new InvalidItemDataException("Model is only applicable for mobile devices");
+            }
+        } else if (category == ItemCategory.MOBILE_DEVICE) {
+            if (mod == null) {
+                throw new InvalidItemDataException("A mobile device needs a model");
+            }
+            if (holder != null || idNum != null) {
+                throw new InvalidItemDataException("Holder name and ID number are only applicable for ID cards");
+            }
+        } else if (holder != null || idNum != null || mod != null) {
+            throw new InvalidItemDataException("Holder name, ID number and model do not apply to category " + category);
+        }
+
+        this.itemId = itemId;
         this.category = category;
-        this.color = color;
-        this.description = description;
-        this.occuredAt = occuredAt;
+        this.color = color == null ? "" : color.trim();
+        this.description = description == null ? "" : description.trim();
+        this.location = location.trim();
+        this.occurredAt = occurredAt;
         this.status = status;
+        this.holderName = holder;
+        this.idNumber = idNum;
+        this.model = mod;
     }
 
-    protected Item(){
-        this.ITEM_ID = 0;
-    }
+    /** The status of an item that has not been matched yet: REPORTED for a report, FOUND for a found item. */
+    protected abstract ItemStatus openStatus();
 
-    public int getITEM_ID() {return ITEM_ID;}
-    public ItemCategory getCategory() {return category;}
-    public String getColor() {return color;}
-    public String getDescription() {return description;}
-    public LocalDateTime getOccuredAt() {return occuredAt;}
-    public ItemStatus getStatus() {return status;}
-    
-    public String getHolderName() {
-        if(category != ItemCategory.ID_CARD) {
-            throw new UnsupportedOperationException("Holder name is only applicable for ID cards.");
-        }
-        return holderName;
-    }
-    public String getIdNumber() {
-        if(category != ItemCategory.ID_CARD) {
-            throw new UnsupportedOperationException("ID number is only applicable for ID cards.");
-        }
-        return idNumber;
-    }
-    public String getModel() {
-        if(category != ItemCategory.MOBILE_DEVICE) {
-            throw new UnsupportedOperationException("Model is only applicable for Mobile devices.");
-        }
-        return model;
-    }
+    public int getItemId() { return itemId; }
+    public ItemCategory getCategory() { return category; }
+    public String getColor() { return color; }
+    public String getDescription() { return description; }
+    public String getLocation() { return location; }
+    public LocalDateTime getOccurredAt() { return occurredAt; }
+    public ItemStatus getStatus() { return status; }
 
-    public void setCategory(ItemCategory category) {
-        if(category == null) {
-            throw new IllegalArgumentException("Category cannot be null");
-        }
-        this.category = category;
-    }
+    /** Null unless the category is ID_CARD. */
+    public String getHolderName() { return holderName; }
+    /** Null unless the category is ID_CARD. */
+    public String getIdNumber() { return idNumber; }
+    /** Null unless the category is MOBILE_DEVICE. */
+    public String getModel() { return model; }
 
-    public void setColor(String color) {
-        if(color == null || color.isEmpty()) {
-            throw new IllegalArgumentException("Color cannot be null or empty");
-        }
-        this.color = color;
-    }
+    /** True while the item has not been matched, i.e. REPORTED (report) or FOUND (found item). */
+    public boolean isOpen() { return status == openStatus(); }
 
-    public void setDescription(String description) {
-        if(description == null || description.isEmpty()) {
-            throw new IllegalArgumentException("Description cannot be null or empty");
-        }
-        this.description = description;
-    }
-
-    public void setStatus(ItemStatus status) {
-        if(status == null) {
-            throw new IllegalArgumentException("Status cannot be null");
-        }
-        this.status = status;
-    }
-
-    public void setOccuredAt(LocalDateTime occuredAt) {
-        if(occuredAt == null) {
-            throw new IllegalArgumentException("Occurrence time cannot be null");
-        }
-        this.occuredAt = occuredAt;
-    }
-
-    public void setHolderName(String holderName) {
-        if(holderName == null || holderName.isEmpty()) {
-            throw new IllegalArgumentException("Holder name cannot be null or empty");
-        }
-        if(category != ItemCategory.ID_CARD) {
-            throw new UnsupportedOperationException("Holder name is only applicable for ID cards.");
-        }
-        this.holderName = holderName;
-    }
-
-    public void setIdNumber(String idNumber) {
-        if(idNumber == null || idNumber.isEmpty()) {
-            throw new IllegalArgumentException("ID number cannot be null or empty");
-        }
-        if(category != ItemCategory.ID_CARD) {
-            throw new UnsupportedOperationException("ID number is only applicable for ID cards.");
-        }
-        this.idNumber = idNumber;
-    }
-
-    public void setModel(String model) {
-        if(model == null || model.isEmpty()) {
-            throw new IllegalArgumentException("Model cannot be null or empty");
-        }
-        if(category != ItemCategory.MOBILE_DEVICE) {
-            throw new UnsupportedOperationException("Model is only applicable for Mobile devices.");
-        }
-        this.model = model;
-    }
-
-    public boolean matchesKeyWord(String keyword) {
-        if (keyword == null || keyword.isEmpty()) {
+    public boolean matchesKeyword(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
             return false;
         }
-        String lowerKeyword = keyword.toLowerCase();
-        return (category != null && category.toString().toLowerCase().contains(lowerKeyword)) ||
-               (color != null && color.toLowerCase().contains(lowerKeyword)) ||
-               (description != null && description.toLowerCase().contains(lowerKeyword)) ||
-               (holderName != null && holderName.toLowerCase().contains(lowerKeyword)) ||
-               (idNumber != null && idNumber.toLowerCase().contains(lowerKeyword)) ||
-               (model != null && model.toLowerCase().contains(lowerKeyword));
+        String k = keyword.trim().toLowerCase();
+        return contains(category.name(), k) || contains(color, k) || contains(description, k)
+                || contains(location, k) || contains(holderName, k) || contains(idNumber, k)
+                || contains(model, k);
     }
 
-    public void updateStatus(ItemStatus newStatus) {
-        if (newStatus == null) {
-            throw new IllegalArgumentException("New status cannot be null");
+    /**
+     * The only way to change the status. Allowed moves:
+     *   open (REPORTED / FOUND) -> MATCHED
+     *   MATCHED                 -> CLAIMED, or back to open (partner removed)
+     *   CLAIMED                 -> RELEASED, or back to open (claim rejected)
+     *   RELEASED                -> nothing
+     */
+    public void updateStatus(ItemStatus newStatus) throws InvalidStatusChangeException {
+        Objects.requireNonNull(newStatus, "newStatus");
+        ItemStatus open = openStatus();
+
+        boolean allowed;
+        if (status == open) {
+            allowed = newStatus == ItemStatus.MATCHED;
+        } else if (status == ItemStatus.MATCHED) {
+            allowed = newStatus == ItemStatus.CLAIMED || newStatus == open;
+        } else if (status == ItemStatus.CLAIMED) {
+            allowed = newStatus == ItemStatus.RELEASED || newStatus == open;
+        } else {
+            allowed = false;                       // RELEASED is final
         }
 
-        /**  You can only go in the order:
-        * REPORTED/FOUND → MATCHED → CLAIMED → RELEASED
-        * Any attempt to set the status to a previous state will throw an exception.
-        */
-        if (this.status == ItemStatus.REPORTED || this.status == ItemStatus.FOUND) {
-            if (newStatus == ItemStatus.MATCHED || newStatus == ItemStatus.CLAIMED || newStatus == ItemStatus.RELEASED) {
-                this.status = newStatus;
-            } else {
-                throw new IllegalArgumentException("Invalid status transition from " + this.status + " to " + newStatus);
-            }
-        } else if (this.status == ItemStatus.MATCHED) {
-            if (newStatus == ItemStatus.CLAIMED || newStatus == ItemStatus.RELEASED) {
-                this.status = newStatus;
-            } else {
-                throw new IllegalArgumentException("Invalid status transition from " + this.status + " to " + newStatus);
-            }
-        } else if (this.status == ItemStatus.CLAIMED) {
-            if (newStatus == ItemStatus.RELEASED) {
-                this.status = newStatus;
-            } else {
-                throw new IllegalArgumentException("Invalid status transition from " + this.status + " to " + newStatus);
-            }
-        } else if (this.status == ItemStatus.RELEASED) {
-            throw new IllegalArgumentException("Cannot change status from RELEASED");
+        if (!allowed) {
+            throw new InvalidStatusChangeException("Cannot change status from " + status + " to " + newStatus);
         }
+        this.status = newStatus;
+    }
+
+    private static boolean contains(String field, String lowerKeyword) {
+        return field != null && field.toLowerCase().contains(lowerKeyword);
+    }
+
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
     }
 }

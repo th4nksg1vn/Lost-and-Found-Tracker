@@ -1,12 +1,24 @@
 package lostfound.model;
 
+import java.util.Objects;
+
+/**
+ * Base of Student and Worker. Two users of the same kind with the same id are the same person,
+ * so they compare equal even when loaded as separate objects.
+ */
 public abstract class User {
-    private String id;
-    private String name;
+    private final String id;
+    private final String name;
 
     protected User(String id, String name) {
-        this.id = id;
-        this.name = name;
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("User id cannot be blank");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("User name cannot be blank");
+        }
+        this.id = id.trim();
+        this.name = name.trim();
     }
 
     public String getId() {
@@ -15,5 +27,17 @@ public abstract class User {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;   // a Student never equals a Worker
+        return id.equals(((User) o).id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getClass(), id);
     }
 }

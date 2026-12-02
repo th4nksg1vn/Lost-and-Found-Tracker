@@ -4,32 +4,56 @@ import java.time.LocalDateTime;
 
 import lostfound.enums.ItemCategory;
 import lostfound.enums.ItemStatus;
+import lostfound.exceptions.InvalidItemDataException;
 
 /**
- * A student finds an item, BUT a worker puts it in the lost and found.
+ * A student may find an item, but a worker logs it into the lost and found.
  * A FoundItem contains:
- * The worker who found the item (the worker)
- * The id of the lost item that matches the found item (if any)
+ *  - the Worker who logged it
+ *  - the id of the LostReport it is currently paired with, or NO_MATCH (-1)
  */
+public class FoundItem extends Item {
+    public static final int NO_MATCH = -1;
 
-public class FoundItem extends Item{
-    private Worker Worker;
-    private int matchedLostId; // Must be null (-1) in the beginning.
+    private final Worker worker;
+    private int matchedReportId = NO_MATCH;
 
-    public FoundItem(int ITEM_ID, ItemCategory category, String color, String description, LocalDateTime occuredAt, ItemStatus status, Worker worker) {
-        super(ITEM_ID, category, color, description, occuredAt, status);
-        this.Worker = worker;
-        this.matchedLostId = -1; // No match initially
+    /** For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER). */
+    public FoundItem(int itemId, ItemCategory category, String color, String description,
+                     String location, LocalDateTime occurredAt, ItemStatus status,
+                     Worker worker) throws InvalidItemDataException {
+        this(itemId, category, color, description, location, occurredAt, status,
+                null, null, null, worker);
     }
 
-    protected void linkTo(int foundItemId){
-        if(this.getStatus() != ItemStatus.REPORTED) {
-            throw new IllegalStateException("Cannot link a found item to a lost report that is not in REPORTED status.");
+    /** holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise. */
+    public FoundItem(int itemId, ItemCategory category, String color, String description,
+                     String location, LocalDateTime occurredAt, ItemStatus status,
+                     String holderName, String idNumber, String model,
+                     Worker worker) throws InvalidItemDataException {
+        super(itemId, category, color, description, location, occurredAt, status,
+                holderName, idNumber, model);
+        if (worker == null) {
+            throw new InvalidItemDataException("A found item needs the worker who logged it");
         }
-        this.matchedLostId = foundItemId;
+        this.worker = worker;
     }
 
-    protected void unlink(){
-        this.matchedLostId = -1;
+    @Override
+    protected ItemStatus openStatus() { return ItemStatus.FOUND; }
+
+    public Worker getWorker() { return worker; }
+    public int getMatchedReportId() { return matchedReportId; }
+    public boolean isLinked() { return matchedReportId != NO_MATCH; }
+
+    /** Pairs this item with a lost report. Only Tracker should call this. */
+    public void linkTo(int reportId) {
+        if (reportId < 0) {
+            throw new IllegalArgumentException("Report id cannot be negative");
+        }
+        this.matchedReportId = reportId;
     }
+
+    /** Clears the pairing. Only Tracker should call this. */
+    public void unlink() { this.matchedReportId = NO_MATCH; }
 }

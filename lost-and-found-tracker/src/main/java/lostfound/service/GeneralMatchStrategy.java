@@ -1,26 +1,54 @@
 package lostfound.service;
 
-import lostfound.model.LostReport;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 import lostfound.model.FoundItem;
+import lostfound.model.LostReport;
 
-public class GeneralMatchStrategy implements MatchStrategy{
-    @Override 
+/**
+ * Used for WALLET, KEYS, BAG, CLOTHING, OTHER, and whenever either side is OTHER.
+ *
+ * A match needs BOTH:
+ *  - at least one shared keyword in the descriptions (case-insensitive, ignoring short and common words)
+ *  - compatible colours: equal ignoring case, or at least one side left blank
+ */
+public class GeneralMatchStrategy implements MatchStrategy {
+    private static final Set<String> IGNORED_WORDS = new HashSet<>(Arrays.asList(
+            "the", "and", "with", "for", "has", "have", "was", "were", "this", "that",
+            "from", "not", "but", "its", "very", "left", "lost", "found"));
+
+    @Override
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
-        boolean itemIdMatches = lostReport.getITEM_ID() == foundItem.getITEM_ID();
-        boolean categoryMatches = lostReport.getCategory() == foundItem.getCategory();
-        boolean colorMatches = lostReport.getColor().equals(foundItem.getColor());
-        boolean statusMatches = lostReport.getStatus() == foundItem.getStatus(); 
-         // Some part of the found description is in the lost description
-        boolean descriptionMatches = lostReport.getDescription().contains(foundItem.getDescription());
+        return colourCompatible(lostReport.getColor(), foundItem.getColor())
+                && sharesKeyword(lostReport.getDescription(), foundItem.getDescription());
+    }
 
-        int totalMatches = 0;
-        if(itemIdMatches) totalMatches++;
-        if(categoryMatches) totalMatches++;
-        if(colorMatches) totalMatches++;
-        if(statusMatches) totalMatches++;
-        if(descriptionMatches) totalMatches++;
+    /** Equal ignoring case, or at least one side blank (unknown colour does not rule a match out). */
+    static boolean colourCompatible(String a, String b) {
+        if (a == null || a.isBlank() || b == null || b.isBlank()) {
+            return true;
+        }
+        return a.trim().equalsIgnoreCase(b.trim());
+    }
 
-        // The number of matches must be 2 or more for it to count
-        return (totalMatches >= 2);
+    private static boolean sharesKeyword(String a, String b) {
+        Set<String> wordsA = keywords(a);
+        wordsA.retainAll(keywords(b));
+        return !wordsA.isEmpty();
+    }
+
+    private static Set<String> keywords(String text) {
+        Set<String> words = new HashSet<>();
+        if (text == null) {
+            return words;
+        }
+        for (String w : text.toLowerCase().split("[^\\p{L}\\p{N}]+")) {
+            if (w.length() >= 3 && !IGNORED_WORDS.contains(w)) {
+                words.add(w);
+            }
+        }
+        return words;
     }
 }

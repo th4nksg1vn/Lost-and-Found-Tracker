@@ -1,24 +1,21 @@
 package lostfound.service;
 
-import lostfound.model.LostReport;
 import lostfound.model.FoundItem;
+import lostfound.model.LostReport;
 
+/**
+ * For two mobile devices: the models must be equal (ignoring case), and the colours must be
+ * compatible (equal, or at least one side left blank). The description is ignored.
+ */
 public class MobileDeviceMatchStrategy implements MatchStrategy {
     @Override
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
-        boolean modelNotNull = lostReport.getModel() != null && foundItem.getModel() != null;
-        
-        if(!(new GeneralMatchStrategy()).isMatch(lostReport, foundItem)) {
-            // If it does not match in general, it cannot match in mobile device specific criteria
+        String lostModel = lostReport.getModel();
+        String foundModel = foundItem.getModel();
+        if (lostModel == null || foundModel == null) {
             return false;
         }
-
-        if(modelNotNull) {
-            if(lostReport.getModel().equalsIgnoreCase(foundItem.getModel())) { // If models match, we can consider it a match
-                return true;
-            }
-        }
-        return false; //If the models don't match, it's not a match
-
+        return lostModel.equalsIgnoreCase(foundModel)
+                && GeneralMatchStrategy.colourCompatible(lostReport.getColor(), foundItem.getColor());
     }
 }

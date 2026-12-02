@@ -1,29 +1,32 @@
 package lostfound.service;
 
-import lostfound.model.LostReport;
 import lostfound.model.FoundItem;
+import lostfound.model.LostReport;
 
+/**
+ * For two ID cards:
+ *  - if both have an ID number, the numbers decide (equal = match, different = NOT a match,
+ *    even if the holder names are the same)
+ *  - otherwise, if both have a holder name, the names decide (ignoring case)
+ *  - otherwise there is nothing to compare, so no match
+ *
+ * The description and colour are ignored: an ID card is identified by who it belongs to.
+ */
 public class IdCardMatchStrategy implements MatchStrategy {
     @Override
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
-        boolean idCardNumberNotNull = lostReport.getIdCardNumber() != null && foundItem.getIdCardNumber() != null;
-        boolean holderNameNotNull = lostReport.getHolderName() != null && foundItem.getHolderName() != null;
-
-        if(!(new GeneralMatchStrategy()).isMatch(lostReport, foundItem)) {
-            // If it does not match in general, it cannot match in ID card specific criteria
-            return false;
+        String lostNumber = lostReport.getIdNumber();
+        String foundNumber = foundItem.getIdNumber();
+        if (lostNumber != null && foundNumber != null) {
+            return lostNumber.equalsIgnoreCase(foundNumber);
         }
 
-        if (idCardNumberNotNull) {
-            if(lostReport.getIdCardNumber().equals(foundItem.getIdCardNumber())){ // If ID card numbers match, we can consider it a match
-                return true;
-            }
-            else if(holderNameNotNull) {
-                if(lostReport.getHolderName().equalsIgnoreCase(foundItem.getHolderName())){ // If holder names match, we can consider it a match
-                    return true;
-                }
-            }
+        String lostName = lostReport.getHolderName();
+        String foundName = foundItem.getHolderName();
+        if (lostName != null && foundName != null) {
+            return lostName.equalsIgnoreCase(foundName);
         }
-        return false; // If neither ID card numbers nor holder names match, it's not a match
+
+        return false;
     }
 }

@@ -19,18 +19,13 @@ public class FoundItem extends Item {
     private int matchedReportId = NO_MATCH;
 
     /** For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER). */
-    public FoundItem(int itemId, ItemCategory category, String color, String description,
-                     String location, LocalDateTime occurredAt, ItemStatus status,
-                     Worker worker) throws InvalidItemDataException {
-        this(itemId, category, color, description, location, occurredAt, status,
-                null, null, null, worker);
+    public FoundItem(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, Worker worker) throws InvalidItemDataException {
+        this(itemId, category, color, description, location, occurredAt, status, null, null, null, worker);
     }
 
     /** holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise. */
-    public FoundItem(int itemId, ItemCategory category, String color, String description,
-                     String location, LocalDateTime occurredAt, ItemStatus status,
-                     String holderName, String idNumber, String model,
-                     Worker worker) throws InvalidItemDataException {
+    public FoundItem(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, String holderName, String idNumber, String model, Worker worker)
+    throws InvalidItemDataException {
         super(itemId, category, color, description, location, occurredAt, status,
                 holderName, idNumber, model);
         if (worker == null) {

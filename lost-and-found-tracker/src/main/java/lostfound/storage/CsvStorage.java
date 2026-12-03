@@ -1,4 +1,4 @@
-package lostfound.service;
+package lostfound.storage;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -46,7 +46,6 @@ public class CsvStorage implements Storage {
         this.dataDir = dataDir;
     }
 
-    // ------------------------------------------------------------------ load
 
     @Override
     public List<LostReport> loadReports() throws StorageException {
@@ -167,7 +166,7 @@ public class CsvStorage implements Storage {
                 String.valueOf(c.getFoundItem().getItemId()),
                 v == null ? "" : v.getId(),
                 v == null ? "" : v.getName(),
-                c.getClaimDate().toString(), c.getStatus().name()});
+                c.getClaimAt().toString(), c.getClaimStatus().name()});
         }
 
         try {

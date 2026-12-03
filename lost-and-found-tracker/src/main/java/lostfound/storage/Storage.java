@@ -1,4 +1,4 @@
-package lostfound.service;
+package lostfound.storage;
 
 import java.util.Collection;
 import java.util.List;

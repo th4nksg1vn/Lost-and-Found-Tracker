@@ -1,52 +1,73 @@
 package lostfound.ui;
 
+import java.nio.file.Path;
+
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import java.net.URL;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
+import lostfound.exceptions.StorageException;
+import lostfound.storage.CsvStorage;
+import lostfound.service.Tracker;
 
-import java.io.IOException;
+/**
+ * Starts the app: applies the AtlantaFX theme, loads the CSV data, shows the sign-in screen.
+ * Data is saved after every change (by the screens) and once more when the window closes.
+ */
+public class App extends Application {
+    private static final Path DATA_DIR = Path.of("data");
 
-public class App extends Application{
-    
-    private static Scene scene; // The current Scene being shown
+    private Tracker tracker;     // stays null if the user chose to quit because the data could not be loaded
 
     @Override
-    public void start(Stage primaryStage) throws IOException{
-        /**
-         * Read the fxml file for the home scene,
-         * set the title
-         * and set the stage to show that scene
-         */
-        scene = new Scene(loadFXML("home"), 1280, 720);
-        primaryStage.setTitle("Lost and Found Tracker");
-        primaryStage.setResizable(false); //Disallow resizing
-        primaryStage.setScene(scene);
+    public void start(Stage primaryStage) {
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
+
+        Tracker loaded = new Tracker(new CsvStorage(DATA_DIR));
+        if (!loadData(loaded)) {
+            Platform.exit();
+            return;
+        }
+        this.tracker = loaded;
+
+        Session session = new Session(loaded);
+        Navigator navigator = new Navigator(primaryStage, session);
+        session.setNavigator(navigator);
+
+        primaryStage.setTitle("Lost & Found");
+        primaryStage.setMinWidth(960);
+        primaryStage.setMinHeight(620);
+        navigator.showLogin();
         primaryStage.show();
     }
 
-    public static void setRoot(String fxmlFile) throws IOException{
-        /**
-         * Change the scene to another
-        */
-        scene.setRoot(loadFXML(fxmlFile));
+    @Override
+    public void stop() {
+        if (tracker == null) {
+            return;                                  // never overwrite files we could not read
+        }
+        try {
+            tracker.save();
+        } catch (StorageException e) {
+            System.err.println("Could not save on exit: " + e.getMessage());
+        }
     }
 
-    private static Parent loadFXML(String fileName) throws IOException{
-        /** Attempt to read the fxml file
-        *   the parsed file should return a single FlowPane, HBox, etc. (They are children of Parent)
-        */
-        String rawFileName = fileName.endsWith(".fxml") ? fileName : (fileName + ".fxml");
-        String rawResourcePath = "/lostfound/fxml/" + rawFileName;
+    /** @return false if the user chose to quit */
+    private boolean loadData(Tracker target) {
+        try {
+            target.load();                           // missing files are fine: empty start
+            return true;
+        } catch (StorageException e) {
+            ButtonType quit = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
+            ButtonType startEmpty = new ButtonType("Start empty", ButtonBar.ButtonData.OK_DONE);
 
-        URL fxmlUrl = App.class.getResource(rawResourcePath);
-        if (fxmlUrl == null) {
-            throw new IOException("Could not find FXML resource: " + rawResourcePath);
+            Alert alert = new Alert(Alert.AlertType.ERROR, Messages.text(e) + "\n\nIf you start empty, the unreadable files will be overwritten " + "the next time something is saved.", quit, startEmpty);
+            alert.setHeaderText(Messages.title(e));
+            return alert.showAndWait().filter(button -> button == startEmpty).isPresent();
         }
-
-        FXMLLoader fxLoader = new FXMLLoader(fxmlUrl);
-        return fxLoader.load();
     }
 }

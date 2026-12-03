@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="700.0" prefWidth="1100.0" styleClass="login-background" stylesheets="@../app.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.LoginController">
+   <children>
+      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="440.0" spacing="24.0" styleClass="login-card">
+         <padding>
+            <Insets bottom="36.0" left="36.0" right="36.0" top="36.0" />
+         </padding>
+         <children>
+            <VBox alignment="CENTER" spacing="4.0">
+               <children>
+                  <Label styleClass="title-1" text="Lost &amp; Found" />
+                  <Label styleClass="text-muted" text="Find your belongings, or help return them." />
+               </children>
+            </VBox>
+            <StackPane>
+               <children>
+                  <!-- Step 1. The sign-in controller shows this box first. -->
+                  <VBox fx:id="roleChoiceBox" alignment="CENTER" spacing="12.0">
+                     <children>
+                        <Label styleClass="title-4" text="Who are you?" />
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onStudent" prefHeight="48.0" styleClass="accent" text="I'm a student" />
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onWorker" prefHeight="48.0" text="I'm a worker" />
+                     </children>
+                  </VBox>
+                  <!-- Step 2. Hidden until a role is chosen: in Scene Builder, select it in the Document
+                       hierarchy and tick "Visible" (and "Managed") to design it. -->
+                  <VBox fx:id="identityBox" managed="false" spacing="10.0" visible="false">
+                     <children>
+                        <Label fx:id="identityTitle" styleClass="title-4" text="Welcome" />
+                        <Label text="ID" />
+                        <TextField fx:id="idField" promptText="Your ID" />
+                        <Label text="Name" />
+                        <TextField fx:id="nameField" onAction="#onContinue" promptText="Your full name" />
+                        <Label fx:id="errorLabel" styleClass="danger" wrapText="true" />
+                        <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#onBack" text="Back" />
+                              <Button defaultButton="true" mnemonicParsing="false" onAction="#onContinue" styleClass="accent" text="Continue" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

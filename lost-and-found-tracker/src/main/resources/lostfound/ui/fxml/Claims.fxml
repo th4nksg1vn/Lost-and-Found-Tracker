@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" styleClass="screen" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.ClaimsController">
+   <padding>
+      <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+   </padding>
+   <children>
+      <Label styleClass="title-2" text="Claims" />
+      <Label styleClass="text-muted" text="Verify that a claim is genuine, then release the item. Rejecting a claim puts both items back to waiting for a match." wrapText="true" />
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <ComboBox fx:id="statusBox" prefWidth="160.0" />
+            <Label fx:id="countLabel" styleClass="text-muted" text="0 claims" />
+         </children>
+      </HBox>
+      <TableView fx:id="claimTable" styleClass="striped" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="idColumn" prefWidth="60.0" text="Claim" />
+            <TableColumn fx:id="dateColumn" prefWidth="130.0" text="Date" />
+            <TableColumn fx:id="statusColumn" prefWidth="90.0" text="Status" />
+            <TableColumn fx:id="studentColumn" prefWidth="110.0" text="Student" />
+            <TableColumn fx:id="reportColumn" prefWidth="210.0" text="Lost item" />
+            <TableColumn fx:id="foundColumn" prefWidth="210.0" text="Found item" />
+            <TableColumn fx:id="verifiedByColumn" prefWidth="100.0" text="Handled by" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <Label fx:id="claimantLabel" styleClass="text-bold" text="Select a claim to review it." />
+      <HBox spacing="12.0">
+         <children>
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="title-4" text="Lost report" />
+                  <TextArea fx:id="reportDetailArea" editable="false" prefRowCount="9" styleClass="detail-area" />
+               </children>
+            </VBox>
+            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="title-4" text="Found item" />
+                  <TextArea fx:id="foundDetailArea" editable="false" prefRowCount="9" styleClass="detail-area" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_RIGHT" spacing="8.0">
+         <children>
+            <Button fx:id="rejectButton" mnemonicParsing="false" onAction="#onReject" styleClass="danger" text="Reject" />
+            <Button fx:id="verifyButton" mnemonicParsing="false" onAction="#onVerify" styleClass="success" text="Verify" />
+            <Button fx:id="releaseButton" mnemonicParsing="false" onAction="#onRelease" styleClass="accent" text="Release item" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- The item fields shared by ReportLost.fxml and LogFound.fxml. Edit them here once. -->
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.ItemFormController">
+   <children>
+      <GridPane hgap="12.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <children>
+            <Label text="Category *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <ComboBox fx:id="categoryBox" maxWidth="1.7976931348623157E308" promptText="Choose a category" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Colour" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="colorField" promptText="e.g. red" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+            <TextArea fx:id="descriptionArea" prefRowCount="3" promptText="Anything that helps: brand, size, marks, what was inside" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Location *" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="locationField" promptText="Where was it lost or found?" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Date and time *" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+               <children>
+                  <DatePicker fx:id="datePicker" />
+                  <Spinner fx:id="hourSpinner" editable="true" prefWidth="80.0" />
+                  <Label text=":" />
+                  <Spinner fx:id="minuteSpinner" editable="true" prefWidth="80.0" />
+               </children>
+            </HBox>
+         </children>
+      </GridPane>
+      <!-- Shown only for the ID card category. -->
+      <VBox fx:id="idCardBox" managed="false" spacing="10.0" visible="false">
+         <children>
+            <Label styleClass="title-4" text="ID card details" />
+            <GridPane hgap="12.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Holder name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="holderNameField" promptText="Name on the card" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="ID number" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <TextField fx:id="idNumberField" promptText="Number on the card" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <Label styleClass="text-muted" text="Enter at least one of the two." />
+         </children>
+      </VBox>
+      <!-- Shown only for the mobile device category. -->
+      <VBox fx:id="mobileBox" managed="false" spacing="10.0" visible="false">
+         <children>
+            <Label styleClass="title-4" text="Mobile device details" />
+            <GridPane hgap="12.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Model *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <TextField fx:id="modelField" promptText="e.g. Pixel 9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+      <Label fx:id="errorLabel" styleClass="danger" wrapText="true" />
+   </children>
+</VBox>

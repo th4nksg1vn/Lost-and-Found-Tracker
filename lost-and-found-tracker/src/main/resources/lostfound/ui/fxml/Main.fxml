@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" stylesheets="@../app.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.MainController">
+   <left>
+      <VBox prefWidth="230.0" spacing="6.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="16.0" left="16.0" right="16.0" top="20.0" />
+         </padding>
+         <children>
+            <Label styleClass="title-3" text="Lost &amp; Found" />
+            <VBox spacing="2.0">
+               <children>
+                  <Label fx:id="userLabel" styleClass="text-bold" text="Name (ID)" />
+                  <Label fx:id="roleLabel" styleClass="text-muted" text="Role" />
+               </children>
+               <padding>
+                  <Insets bottom="8.0" top="8.0" />
+               </padding>
+            </VBox>
+            <Separator />
+            <!-- Which of these five appear depends on the role (MainController hides the others). -->
+            <ToggleButton fx:id="reportButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onShowReport" styleClass="nav-button" text="Report lost item" />
+            <ToggleButton fx:id="logButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onShowLog" styleClass="nav-button" text="Log found item" />
+            <ToggleButton fx:id="browseButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onShowBrowse" styleClass="nav-button" text="Browse items" />
+            <ToggleButton fx:id="matchesButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onShowMatches" styleClass="nav-button" text="Matches" />
+            <ToggleButton fx:id="claimsButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onShowClaims" styleClass="nav-button" text="Claims" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onSignOut" text="Switch user" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentPane" styleClass="screen" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>

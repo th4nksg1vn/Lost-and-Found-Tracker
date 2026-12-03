@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="screen" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.ReportLostController">
+   <content>
+      <VBox alignment="TOP_CENTER">
+         <padding>
+            <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
+         </padding>
+         <children>
+            <VBox maxWidth="760.0" spacing="14.0">
+               <children>
+                  <Label styleClass="title-2" text="Report a lost item" />
+                  <Label styleClass="text-muted" text="Describe what you lost. A worker will look for a match among the items that have been handed in." wrapText="true" />
+                  <Label fx:id="reportingAsLabel" styleClass="text-bold" text="Reporting as" />
+                  <!-- the shared item fields: edit them in ItemForm.fxml -->
+                  <fx:include fx:id="itemForm" source="ItemForm.fxml" />
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onSubmit" styleClass="accent" text="Submit report" />
+                        <Button mnemonicParsing="false" onAction="#onClear" text="Clear" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

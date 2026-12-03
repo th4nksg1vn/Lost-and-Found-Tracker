@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" styleClass="screen" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.BrowseController">
+   <padding>
+      <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+   </padding>
+   <children>
+      <Label styleClass="title-2" text="Browse items" />
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <children>
+            <TextField fx:id="searchField" promptText="Search by keyword (category, colour, description, location, name, model...)" HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="typeBox" prefWidth="140.0" />
+            <ComboBox fx:id="statusBox" prefWidth="140.0" />
+            <ComboBox fx:id="sortBox" prefWidth="170.0" />
+            <!-- Students only: show just their own reports. -->
+            <CheckBox fx:id="mineOnlyCheck" mnemonicParsing="false" text="My reports only" />
+         </children>
+      </HBox>
+      <SplitPane dividerPositions="0.64" VBox.vgrow="ALWAYS">
+         <items>
+            <TableView fx:id="itemTable" styleClass="striped">
+               <columns>
+                  <TableColumn fx:id="idColumn" prefWidth="55.0" text="ID" />
+                  <TableColumn fx:id="kindColumn" prefWidth="70.0" text="Type" />
+                  <TableColumn fx:id="categoryColumn" prefWidth="110.0" text="Category" />
+                  <TableColumn fx:id="colorColumn" prefWidth="80.0" text="Colour" />
+                  <TableColumn fx:id="locationColumn" prefWidth="130.0" text="Location" />
+                  <TableColumn fx:id="dateColumn" prefWidth="140.0" text="Date" />
+                  <TableColumn fx:id="statusColumn" prefWidth="90.0" text="Status" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <VBox minWidth="240.0" spacing="8.0">
+               <padding>
+                  <Insets left="10.0" />
+               </padding>
+               <children>
+                  <Label styleClass="title-4" text="Details" />
+                  <TextArea fx:id="detailArea" editable="false" styleClass="detail-area" wrapText="true" VBox.vgrow="ALWAYS" />
+                  <!-- Workers only. -->
+                  <Button fx:id="removeButton" mnemonicParsing="false" onAction="#onRemove" styleClass="danger" text="Remove item" />
+               </children>
+            </VBox>
+         </items>
+      </SplitPane>
+      <Label fx:id="countLabel" styleClass="text-muted" text="0 items" />
+   </children>
+</VBox>

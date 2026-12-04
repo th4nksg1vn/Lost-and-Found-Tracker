@@ -12,10 +12,11 @@ public class MobileDeviceMatchStrategy implements MatchStrategy {
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
         String lostModel = lostReport.getModel();
         String foundModel = foundItem.getModel();
+
         if (lostModel == null || foundModel == null) {
             return false;
         }
-        return lostModel.equalsIgnoreCase(foundModel)
-                && GeneralMatchStrategy.colourCompatible(lostReport.getColor(), foundItem.getColor());
+        
+        return lostModel.equalsIgnoreCase(foundModel) && GeneralMatchStrategy.colourCompatible(lostReport.getColor(), foundItem.getColor());
     }
 }

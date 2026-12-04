@@ -15,6 +15,7 @@ import lostfound.model.LostReport;
  *  - compatible colours: equal ignoring case, or at least one side left blank
  */
 public class GeneralMatchStrategy implements MatchStrategy {
+    // Common words to ignore when looking for keywords in the description.
     private static final Set<String> IGNORED_WORDS = new HashSet<>(Arrays.asList(
             "the", "and", "with", "for", "has", "have", "was", "were", "this", "that",
             "from", "not", "but", "its", "very", "left", "lost", "found"));
@@ -25,7 +26,7 @@ public class GeneralMatchStrategy implements MatchStrategy {
                 && sharesKeyword(lostReport.getDescription(), foundItem.getDescription());
     }
 
-    /** Equal ignoring case, or at least one side blank (unknown colour does not rule a match out). */
+    // Equal ignoring case, or at least one side blank (unknown colour does not rule a match out).
     static boolean colourCompatible(String a, String b) {
         if (a == null || a.isBlank() || b == null || b.isBlank()) {
             return true;
@@ -39,12 +40,13 @@ public class GeneralMatchStrategy implements MatchStrategy {
         return !wordsA.isEmpty();
     }
 
+    // Returns a set of keywords in the given text, ignoring case, short words, and common words.
     private static Set<String> keywords(String text) {
         Set<String> words = new HashSet<>();
         if (text == null) {
             return words;
         }
-        for (String w : text.toLowerCase().split("[^\\p{L}\\p{N}]+")) {
+        for (String w : text.toLowerCase().split("[^\\p{L}\\p{N}]+")) { // This expression is in regex. it just works. Leave it alone
             if (w.length() >= 3 && !IGNORED_WORDS.contains(w)) {
                 words.add(w);
             }

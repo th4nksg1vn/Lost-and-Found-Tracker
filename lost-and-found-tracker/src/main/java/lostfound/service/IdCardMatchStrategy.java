@@ -17,12 +17,14 @@ public class IdCardMatchStrategy implements MatchStrategy {
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
         String lostNumber = lostReport.getIdNumber();
         String foundNumber = foundItem.getIdNumber();
+
         if (lostNumber != null && foundNumber != null) {
             return lostNumber.equalsIgnoreCase(foundNumber);
         }
 
         String lostName = lostReport.getHolderName();
         String foundName = foundItem.getHolderName();
+        
         if (lostName != null && foundName != null) {
             return lostName.equalsIgnoreCase(foundName);
         }

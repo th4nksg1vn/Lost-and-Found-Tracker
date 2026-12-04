@@ -36,8 +36,10 @@ public class ItemMatcher {
         strategies.put(ItemCategory.MOBILE_DEVICE, new MobileDeviceMatchStrategy());
     }
 
-    /** Open found items that match the report, oldest first (ties broken by item id). */
+    // Open found items that match the report, oldest first (ties broken by item id).
     public List<FoundItem> findMatches(LostReport lostReport, Collection<FoundItem> foundItems) {
+
+        // requireNonNull() is used to avoid NullPointerException later, and to provide a more informative message.
         Objects.requireNonNull(lostReport, "lostReport");
         Objects.requireNonNull(foundItems, "foundItems");
 
@@ -54,10 +56,7 @@ public class ItemMatcher {
         return matches;
     }
 
-    /**
-     * Compares the data of a pair, ignoring their statuses (so it can also validate a pair that is
-     * already MATCHED, as Tracker.fileClaim does).
-     */
+    // Compares the data of a pair, ignoring their statuses (so it can also validate a pair that is already MATCHED, as Tracker.fileClaim does). 
     public boolean isMatch(LostReport lostReport, FoundItem foundItem) {
         Objects.requireNonNull(lostReport, "lostReport");
         Objects.requireNonNull(foundItem, "foundItem");
@@ -66,26 +65,26 @@ public class ItemMatcher {
             return false;
         }
         if (foundItem.getOccurredAt().isBefore(lostReport.getOccurredAt())) {
-            return false;                                   // it cannot be found before it was lost
+            return false; // it cannot be found before it was lost
         }
         return strategyFor(lostReport, foundItem).isMatch(lostReport, foundItem);
     }
 
-    /** Equal categories, or either side OTHER. */
+    // Equal categories, or either side OTHER.
     public boolean categoriesCompatible(LostReport lostReport, FoundItem foundItem) {
         ItemCategory lost = lostReport.getCategory();
         ItemCategory found = foundItem.getCategory();
+        
         return lost == found || lost == ItemCategory.OTHER || found == ItemCategory.OTHER;
     }
 
-    /** The strategy for a compatible pair: the shared category's strategy, or the general one if either is OTHER. */
+    // The strategy for a compatible pair: the shared category's strategy, or the general one if either is OTHER.
     public MatchStrategy strategyFor(LostReport lostReport, FoundItem foundItem) {
         if (!categoriesCompatible(lostReport, foundItem)) {
-            throw new IllegalArgumentException("Incompatible categories: "
-                    + lostReport.getCategory() + " and " + foundItem.getCategory());
+            throw new IllegalArgumentException("Incompatible categories: " + lostReport.getCategory() + " and " + foundItem.getCategory());
         }
         if (lostReport.getCategory() != foundItem.getCategory()) {
-            return general;                                 // one side is OTHER
+            return general; // one side is OTHER
         }
         return strategies.get(lostReport.getCategory());
     }

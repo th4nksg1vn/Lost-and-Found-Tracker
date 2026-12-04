@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
 <!-- The item fields shared by ReportLost.fxml and LogFound.fxml. Edit them here once. -->
-<VBox spacing="14.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.ItemFormController">
+
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.ItemFormController">
    <children>
       <GridPane hgap="12.0" vgap="10.0">
          <columnConstraints>
@@ -16,7 +25,7 @@
             <Label text="Category *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
             <ComboBox fx:id="categoryBox" maxWidth="1.7976931348623157E308" promptText="Choose a category" GridPane.columnIndex="1" GridPane.rowIndex="0" />
             <Label text="Colour" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-            <TextField fx:id="colorField" promptText="e.g. red" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="colorField" promptText="red, lime, magenta ..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label text="Description" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP" />
             <TextArea fx:id="descriptionArea" prefRowCount="3" promptText="Anything that helps: brand, size, marks, what was inside" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <Label text="Location *" GridPane.columnIndex="0" GridPane.rowIndex="3" />
@@ -31,6 +40,13 @@
                </children>
             </HBox>
          </children>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
       </GridPane>
       <!-- Shown only for the ID card category. -->
       <VBox fx:id="idCardBox" managed="false" spacing="10.0" visible="false">
@@ -47,6 +63,10 @@
                   <Label text="ID number" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                   <TextField fx:id="idNumberField" promptText="Number on the card" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
             </GridPane>
             <Label styleClass="text-muted" text="Enter at least one of the two." />
          </children>
@@ -64,6 +84,9 @@
                   <Label text="Model *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                   <TextField fx:id="modelField" promptText="e.g. Pixel 9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                </children>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
             </GridPane>
          </children>
       </VBox>

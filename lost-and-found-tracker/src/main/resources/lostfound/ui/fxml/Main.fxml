@@ -1,17 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1100.0" stylesheets="@../app.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.MainController">
+<BorderPane prefHeight="700.0" prefWidth="1100.0" stylesheets="@../app.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lostfound.ui.MainController">
    <left>
       <VBox prefWidth="230.0" spacing="6.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="16.0" left="16.0" right="16.0" top="20.0" />
          </padding>
          <children>
-            <Label styleClass="title-3" text="Lost &amp; Found" />
+            <Label prefWidth="198.0" styleClass="title-3" text="Lost and Found Tracker" wrapText="true" />
+            <Label layoutX="26.0" layoutY="30.0" prefWidth="198.0" styleClass="text-muted" text="By Group B3" wrapText="true" />
             <VBox spacing="2.0">
                <children>
                   <Label fx:id="userLabel" styleClass="text-bold" text="Name (ID)" />

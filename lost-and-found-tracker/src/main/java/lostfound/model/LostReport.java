@@ -17,21 +17,14 @@ public class LostReport extends Item {
     private final Student student;
     private int matchedFoundId = NO_MATCH;
 
-    /** For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER). */
-    public LostReport(int itemId, ItemCategory category, String color, String description,
-                      String location, LocalDateTime occurredAt, ItemStatus status,
-                      Student student) throws InvalidItemDataException {
-        this(itemId, category, color, description, location, occurredAt, status,
-                null, null, null, student);
+    // For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER). 
+    public LostReport(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, Student student) throws InvalidItemDataException {
+        this(itemId, category, color, description, location, occurredAt, status, null, null, null, student);
     }
 
-    /** holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise. */
-    public LostReport(int itemId, ItemCategory category, String color, String description,
-                      String location, LocalDateTime occurredAt, ItemStatus status,
-                      String holderName, String idNumber, String model,
-                      Student student) throws InvalidItemDataException {
-        super(itemId, category, color, description, location, occurredAt, status,
-                holderName, idNumber, model);
+    // holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise.
+    public LostReport(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, String holderName, String idNumber, String model, Student student) throws InvalidItemDataException {
+        super(itemId, category, color, description, location, occurredAt, status, holderName, idNumber, model);
         if (student == null) {
             throw new InvalidItemDataException("A lost report needs a student");
         }

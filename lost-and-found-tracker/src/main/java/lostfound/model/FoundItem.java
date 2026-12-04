@@ -18,16 +18,15 @@ public class FoundItem extends Item {
     private final Worker worker;
     private int matchedReportId = NO_MATCH;
 
-    /** For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER). */
+    // For categories without extra data (WALLET, KEYS, BAG, CLOTHING, OTHER).
     public FoundItem(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, Worker worker) throws InvalidItemDataException {
         this(itemId, category, color, description, location, occurredAt, status, null, null, null, worker);
     }
 
-    /** holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise. */
+    // holderName / idNumber for ID_CARD, model for MOBILE_DEVICE; null otherwise.
     public FoundItem(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, String holderName, String idNumber, String model, Worker worker)
     throws InvalidItemDataException {
-        super(itemId, category, color, description, location, occurredAt, status,
-                holderName, idNumber, model);
+        super(itemId, category, color, description, location, occurredAt, status, holderName, idNumber, model);
         if (worker == null) {
             throw new InvalidItemDataException("A found item needs the worker who logged it");
         }
@@ -41,7 +40,7 @@ public class FoundItem extends Item {
     public int getMatchedReportId() { return matchedReportId; }
     public boolean isLinked() { return matchedReportId != NO_MATCH; }
 
-    /** Pairs this item with a lost report. Only Tracker should call this. */
+    // Pairs this item with a lost report. Only Tracker should call this.
     public void linkTo(int reportId) {
         if (reportId < 0) {
             throw new IllegalArgumentException("Report id cannot be negative");
@@ -49,6 +48,6 @@ public class FoundItem extends Item {
         this.matchedReportId = reportId;
     }
 
-    /** Clears the pairing. Only Tracker should call this. */
+    // Clears the pairing. Only Tracker should call this.
     public void unlink() { this.matchedReportId = NO_MATCH; }
 }

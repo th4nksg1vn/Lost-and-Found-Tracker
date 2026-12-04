@@ -10,7 +10,8 @@ import lostfound.exceptions.InvalidStatusChangeException;
 
 /**
  * Common data for LostReport and FoundItem.
- *
+ * No just item exists, the item can be lost or found.
+ * 
  * Everything except the status is fixed when the item is created, so an item that
  * passed validation can never become invalid, and a match cannot be silently
  * invalidated by editing a colour or a model afterwards.
@@ -34,10 +35,8 @@ public abstract class Item {
     private final String idNumber;            // ID_CARD only
     private final String model;               // MOBILE_DEVICE only
 
-    protected Item(int itemId, ItemCategory category, String color, String description,
-                   String location, LocalDateTime occurredAt, ItemStatus status,
-                   String holderName, String idNumber, String model)
-            throws InvalidItemDataException {
+    protected Item(int itemId, ItemCategory category, String color, String description, String location, LocalDateTime occurredAt, ItemStatus status, String holderName, String idNumber, String model)
+        throws InvalidItemDataException {
 
         if (category == null) {
             throw new InvalidItemDataException("Category cannot be null");
@@ -93,7 +92,7 @@ public abstract class Item {
         this.model = mod;
     }
 
-    /** The status of an item that has not been matched yet: REPORTED for a report, FOUND for a found item. */
+    // The status of an item that has not been matched yet: REPORTED for a report, FOUND for a found item.
     protected abstract ItemStatus openStatus();
 
     public int getItemId() { return itemId; }
@@ -104,14 +103,14 @@ public abstract class Item {
     public LocalDateTime getOccurredAt() { return occurredAt; }
     public ItemStatus getStatus() { return status; }
 
-    /** Null unless the category is ID_CARD. */
+    // Null unless the category is ID_CARD.
     public String getHolderName() { return holderName; }
-    /** Null unless the category is ID_CARD. */
+    // Null unless the category is ID_CARD.
     public String getIdNumber() { return idNumber; }
-    /** Null unless the category is MOBILE_DEVICE. */
+    // Null unless the category is MOBILE_DEVICE.
     public String getModel() { return model; }
 
-    /** True while the item has not been matched, i.e. REPORTED (report) or FOUND (found item). */
+    // True while the item has not been matched, i.e. REPORTED (report) or FOUND (found item).
     public boolean isOpen() { return status == openStatus(); }
 
     public boolean matchesKeyword(String keyword) {
@@ -152,10 +151,12 @@ public abstract class Item {
         this.status = newStatus;
     }
 
+    // helper to check if a field contains the keyword, ignoring case and treating null as not containing anything
     private static boolean contains(String field, String lowerKeyword) {
         return field != null && field.toLowerCase().contains(lowerKeyword);
     }
 
+    // helper to treat blank strings as null, and trim non-blank strings
     private static String blankToNull(String s) {
         return s == null || s.isBlank() ? null : s.trim();
     }

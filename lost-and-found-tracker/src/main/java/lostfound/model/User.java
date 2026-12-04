@@ -21,14 +21,10 @@ public abstract class User {
         this.name = name.trim();
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
+    public String getName() { return name; }
 
-    public String getName() {
-        return name;
-    }
-
+    // We override equals to ensure that two users of the same kind with the same id compare equal, even when loaded as separate objects.
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -36,6 +32,7 @@ public abstract class User {
         return id.equals(((User) o).id);
     }
 
+    // We override hashCode to ensure that two users of the same kind with the same id have the same hash code, even when loaded as separate objects.
     @Override
     public int hashCode() {
         return Objects.hash(getClass(), id);

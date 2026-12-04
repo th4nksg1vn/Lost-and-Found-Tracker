@@ -52,7 +52,7 @@ public class BrowseController implements ScreenController {
         locationColumn.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getLocation()));
         dateColumn.setCellValueFactory(c -> new SimpleStringProperty(Formats.dateTime(c.getValue().getOccurredAt())));
         statusColumn.setCellValueFactory(c -> new SimpleStringProperty(Formats.status(c.getValue().getStatus())));
-        itemTable.getColumns().forEach(column -> column.setSortable(false));     // sorting is done by the "Sort by" box
+        itemTable.getColumns().forEach(column -> column.setSortable(false)); // sorting is done by the "Sort by" box
         itemTable.setPlaceholder(new Label("No items to show."));
 
         typeBox.getItems().setAll(ItemFilter.TypeFilter.values());
@@ -107,8 +107,7 @@ public class BrowseController implements ScreenController {
         if (item == null) {
             return;
         }
-        if (!Dialogs.confirm("Remove this item?", Formats.describe(item)
-                + "\n\nIf it is paired with another item, that one goes back to waiting for a match.")) {
+        if (!Dialogs.confirm("Remove this item?", Formats.describe(item) + "\n\nIf it is paired with another item, that one goes back to waiting for a match.")) {
             return;
         }
         try {
@@ -122,7 +121,7 @@ public class BrowseController implements ScreenController {
 
     private void refresh() {
         if (session == null) {
-            return;                                  // listeners fire while the FXML is loading
+            return; // listeners fire while the FXML is loading
         }
         Item selected = itemTable.getSelectionModel().getSelectedItem();
         int selectedId = selected == null ? -1 : selected.getItemId();
@@ -149,8 +148,7 @@ public class BrowseController implements ScreenController {
 
     private void showDetails(Item item) {
         detailArea.setText(item == null ? "Select an item to see its details." : Formats.details(item));
-        boolean removable = item != null
-                && item.getStatus() != ItemStatus.CLAIMED && item.getStatus() != ItemStatus.RELEASED;
+        boolean removable = item != null && item.getStatus() != ItemStatus.CLAIMED && item.getStatus() != ItemStatus.RELEASED;
         removeButton.setDisable(!removable);
     }
 }

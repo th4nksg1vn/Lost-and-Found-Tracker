@@ -69,7 +69,7 @@ public class ItemFormController {
         clear();
     }
 
-    /** Empties the form, ready for the next item. */
+    // Empties the form, ready for the next item.
     public void clear() {
         categoryBox.setValue(null);
         colorField.clear();
@@ -86,7 +86,7 @@ public class ItemFormController {
         updateExtraFields();
     }
 
-    /** Checks the input. Shows the first problem under the form and returns false, or returns true if all is well. */
+    // Checks the input. Shows the first problem under the form and returns false, or returns true if all is well.
     public boolean validate() {
         String problem = findProblem();
         errorLabel.setText(problem == null ? "" : problem);
@@ -103,11 +103,11 @@ public class ItemFormController {
                 LocalTime.of(hourSpinner.getValue(), minuteSpinner.getValue()));
     }
 
-    /** Only returned for ID cards, otherwise null (hidden fields may still hold old text). */
+    // Only returned for ID cards, otherwise null (hidden fields may still hold old text).
     public String getHolderName() { return getCategory() == ItemCategory.ID_CARD ? holderNameField.getText() : null; }
     public String getIdNumber() { return getCategory() == ItemCategory.ID_CARD ? idNumberField.getText() : null; }
 
-    /** Only returned for mobile devices, otherwise null. */
+    // Only returned for mobile devices, otherwise null.
     public String getModel() { return getCategory() == ItemCategory.MOBILE_DEVICE ? modelField.getText() : null; }
 
     private String findProblem() {
@@ -116,8 +116,7 @@ public class ItemFormController {
         if (locationField.getText().isBlank()) return "Please enter a location.";
         if (datePicker.getValue() == null) return "Please choose a date.";
         if (getOccurredAt().isAfter(LocalDateTime.now())) return "The date and time cannot be in the future.";
-        if (category == ItemCategory.ID_CARD
-                && holderNameField.getText().isBlank() && idNumberField.getText().isBlank()) {
+        if (category == ItemCategory.ID_CARD && holderNameField.getText().isBlank() && idNumberField.getText().isBlank()) {
             return "For an ID card, enter the ID number or the holder's name.";
         }
         if (category == ItemCategory.MOBILE_DEVICE && modelField.getText().isBlank()) {
@@ -135,7 +134,7 @@ public class ItemFormController {
         mobileBox.setManaged(mobile);
     }
 
-    /** A typed number in a spinner is only applied on Enter, so apply it when the user clicks away. */
+    // A typed number in a spinner is only applied on Enter, so apply it when the user clicks away.
     private static void commitWhenFocusLost(Spinner<Integer> spinner) {
         spinner.focusedProperty().addListener((obs, wasFocused, isFocused) -> {
             if (!isFocused) {

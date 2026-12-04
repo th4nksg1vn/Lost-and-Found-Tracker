@@ -29,14 +29,13 @@ public final class ItemFilter {
     private ItemFilter() { }
 
     /**
-     * @param keyword     null or blank means no keyword search
-     * @param sort        null means by ID
-     * @param type        null means all
-     * @param status      null means any status
-     * @param onlyStudent if not null, only lost reports filed by this student
+     * keyword: null or blank means no keyword search
+     * sort: null means by ID
+     * type: null means all
+     * status: null means any status
+     * onlyStudent:  if not null, only lost reports filed by this student
      */
-    public static List<Item> apply(Tracker tracker, String keyword, SortField sort, TypeFilter type,
-                                   ItemStatus status, Student onlyStudent) {
+    public static List<Item> apply(Tracker tracker, String keyword, SortField sort, TypeFilter type, ItemStatus status, Student onlyStudent) {
         List<Item> sorted = tracker.sortBy(sort == null ? SortField.ITEM_ID : sort);
 
         Set<Item> hits = null;

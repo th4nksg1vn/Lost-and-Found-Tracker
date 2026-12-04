@@ -5,7 +5,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
-/** Step 1: "I'm a student" / "I'm a worker". Step 2: enter an ID and a name. */
+/** Step 1: "I'm a student" / "I'm a worker". 
+ * Step 2: enter an ID and a name.
+*/
 public class LoginController implements ScreenController {
     @FXML private VBox roleChoiceBox;
     @FXML private VBox identityBox;

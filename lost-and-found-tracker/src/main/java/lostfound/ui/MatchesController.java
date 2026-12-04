@@ -78,7 +78,8 @@ public class MatchesController implements ScreenController {
         }
         if (!Dialogs.confirm("File a claim?", "File a claim for " + Formats.person(report.getStudent())
                 + " on found item #" + report.getMatchedFoundId()
-                + ".\n\nYou will still need to verify it on the Claims screen.")) {
+                + ".\n\nYou will still need to verify it on the Claims screen.")) 
+        {
             return;
         }
         try {

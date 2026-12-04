@@ -6,9 +6,12 @@ import javafx.scene.layout.Region;
 
 /** Every message the user sees goes through here, so no exception ever reaches the user as a crash. */
 public final class Dialogs {
-    private Dialogs() { }
+    private Dialogs() {
+        // No implementation. This class should NOT be instantiated
+        // Other classes will have something similar so I won't comment on those
+    }
 
-    /** Shows the right title and explanation for any exception (see Messages). */
+    // Shows the right title and explanation for any exception (see Messages)
     public static void error(Exception e) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Lost & Found");
@@ -18,7 +21,7 @@ public final class Dialogs {
         alert.showAndWait();
     }
 
-    /** A confirmation after something worked, e.g. "Report saved, ID 12". */
+    // A confirmation after something worked, e.g. "Report saved, ID 12".
     public static void info(String header, String text) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Lost & Found");
@@ -28,7 +31,7 @@ public final class Dialogs {
         alert.showAndWait();
     }
 
-    /** @return true if the user pressed OK */
+    // returns if the user pressed OK or not
     public static boolean confirm(String header, String text) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION, text, ButtonType.OK, ButtonType.CANCEL);
         alert.setTitle("Lost & Found");

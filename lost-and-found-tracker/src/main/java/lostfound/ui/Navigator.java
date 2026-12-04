@@ -17,7 +17,7 @@ public class Navigator {
         show(Screens.load("Login", session));
     }
 
-    /** Call after session.signIn(...). */
+    // Call after session.signIn(...).
     public void showMain() {
         show(Screens.load("Main", session));
     }

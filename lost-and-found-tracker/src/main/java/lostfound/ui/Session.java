@@ -39,7 +39,7 @@ public class Session {
         return (Worker) user;
     }
 
-    /** @throws IllegalArgumentException if the id or name is blank */
+    // throws IllegalArgumentException if the id or name is blank
     public void signIn(Role role, String id, String name) {
         this.user = role == Role.STUDENT ? new Student(id, name) : new Worker(id, name);
         this.role = role;
@@ -50,7 +50,7 @@ public class Session {
         this.user = null;
     }
 
-    /** Writes everything to disk. Screens call this after every successful change. */
+    // Writes everything to disk. Screens call this after every successful change. 
     public void save() throws StorageException {
         tracker.save();
     }

@@ -19,7 +19,7 @@ import lostfound.model.Claim;
 
 /** Worker: review claims, compare the report with the found item, then verify, reject or release. */
 public class ClaimsController implements ScreenController {
-    private static final String ALL_STATUSES = "All statuses";
+    private static final String ALL_STATUSES = "All statuses"; // store the text in the label
 
     /** Something that changes the tracker and may fail with a rule exception. */
     private interface Action {
@@ -90,8 +90,7 @@ public class ClaimsController implements ScreenController {
     @FXML
     private void onReject() {
         Claim claim = claimTable.getSelectionModel().getSelectedItem();
-        if (claim != null && Dialogs.confirm("Reject this claim?",
-                "Both the report and the found item go back to waiting for a match. The claim stays in the list as a record.")) {
+        if (claim != null && Dialogs.confirm("Reject this claim?", "Both the report and the found item go back to waiting for a match. The claim stays in the list as a record.")) {
             act(() -> session.getTracker().rejectClaim(claim.getClaimId(), session.getWorker()));
         }
     }
@@ -131,7 +130,7 @@ public class ClaimsController implements ScreenController {
                 shown.add(claim);
             }
         }
-        Collections.reverse(shown);                  // newest first
+        Collections.reverse(shown); // newest first
         claimTable.setItems(FXCollections.observableArrayList(shown));
         for (Claim claim : shown) {
             if (claim.getClaimId() == selectedId) {

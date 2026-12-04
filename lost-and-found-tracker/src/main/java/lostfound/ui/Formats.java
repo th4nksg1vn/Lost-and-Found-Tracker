@@ -13,7 +13,7 @@ import lostfound.model.Item;
 import lostfound.model.LostReport;
 import lostfound.model.User;
 
-/** Text for tables and detail panels. No JavaFX in here, so it can be tested on its own. */
+// Text for tables and detail panels.
 public final class Formats {
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", Locale.ENGLISH);
 
@@ -53,7 +53,7 @@ public final class Formats {
         return user.getName() + " (" + user.getId() + ")";
     }
 
-    /** One short line, e.g. "#5 Keys (red) - car keys with blue fob". */
+    // One short line
     public static String describe(Item item) {
         StringBuilder sb = new StringBuilder("#").append(item.getItemId()).append(' ').append(category(item.getCategory()));
         if (!item.getColor().isBlank()) {
@@ -65,7 +65,7 @@ public final class Formats {
         return sb.toString();
     }
 
-    /** Several lines for a detail panel. */
+    // Several lines for a detail panel.
     public static String details(Item item) {
         boolean lost = item instanceof LostReport;
         StringBuilder sb = new StringBuilder();

@@ -1,0 +1,6 @@
+itemId,category,color,description,location,occurredAt,status,holderName,idNumber,model,studentId,studentName,matchedFoundId
+1,WALET,black,Black leather wallet with a red stripe,Library,2026-11-10T09:30:00,REPORTED,,,,1001,Ama Mensah,
+2,ID_CARD,,Student ID card,Cafeteria,2026-11-11T12:00:00,REPORTED,Kofi Boateng,20260042,,1002,Kofi Boateng,
+3,MOBILE_DEVICE,silver,"iPhone in a blue case, cracked corner",Engineering Block,2026-11-12T15:45:00,MATCHED,,,iPhone 14,1003,Esi Owusu,6
+4,KEYS,,Car keys on a green lanyard,Parking Lot,2026-11-13T08:15:00,CLAIMED,,,,1001,Ama Mensah,7
+5,BAG,blue,Blue backpack with a laptop,Science Lab,2026-11-05T14:00:00,RELEASED,,,,1002,Kofi Boateng,8

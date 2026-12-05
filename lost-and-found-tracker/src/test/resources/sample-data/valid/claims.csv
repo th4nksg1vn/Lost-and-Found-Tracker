@@ -1,0 +1,4 @@
+claimId,lostReportId,foundItemId,verifyingWorkerId,verifyingWorkerName,claimDate,status
+1,4,7,,,2026-11-13T11:00:00,PENDING
+2,5,8,W01,Yaw Darko,2026-11-06T10:30:00,RELEASED
+3,1,9,W02,Abena Asare,2026-11-10T13:00:00,REJECTED

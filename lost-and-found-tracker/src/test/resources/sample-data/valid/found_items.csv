@@ -1,0 +1,6 @@
+itemId,category,color,description,location,occurredAt,status,holderName,idNumber,model,workerId,workerName,matchedReportId
+6,MOBILE_DEVICE,silver,Phone found near the stairs in a blue case,Engineering Block,2026-11-12T18:00:00,MATCHED,,,iPhone 14,W01,Yaw Darko,3
+7,KEYS,,Keys with a green lanyard,Parking Lot,2026-11-13T10:00:00,CLAIMED,,,,W02,Abena Asare,4
+8,BAG,blue,Blue backpack,Science Lab,2026-11-06T09:00:00,RELEASED,,,,W01,Yaw Darko,5
+9,WALLET,black,Black wallet with a red stripe,Library,2026-11-10T11:20:00,FOUND,,,,W02,Abena Asare,
+10,ID_CARD,,ID card handed in at the cafeteria,Cafeteria,2026-11-11T16:30:00,FOUND,Kofi Boateng,20260042,,W01,Yaw Darko,

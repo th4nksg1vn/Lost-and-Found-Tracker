@@ -7,6 +7,10 @@ A system that lets students report lost items and lets lost and found workers lo
 This project was created using Apache Maven.
 Whilst the average user would not need to install it to run the program, it is recommended to use this [video](https://www.youtube.com/watch?v=T00NKLQvwYE&t=1749s) (up to the 28:00) to understand how it works.
 
+
+***Although the files can be downloaded, it is a good idea to get the latest version from the [github repository](https://github.com/th4nksg1vn/Lost-and-Found-Tracker)***
+
+
 ## Run Instructions
 > JDK 21+ is **required** for this project. Install it first from [here](https://www.oracle.com/africa/java/technologies/downloads/)
 ### Windows
